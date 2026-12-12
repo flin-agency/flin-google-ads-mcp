@@ -284,19 +284,22 @@ def auth_status() -> dict[str, Any]:
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False))
 def get_auth_url() -> dict[str, Any]:
-    """Start automatic local OAuth capture. Open the returned URL; no code copying is needed."""
+    """Return a Google account-selection URL for the user to open manually; never launch a browser."""
     try:
         settings = load_settings()
+        authorization_url = oauth_callback.start(
+            settings, get_auth_file_path(), get_google_ads_client.cache_clear
+        )
         return {
             "ok": True,
-            "auth_url": oauth_callback.start(
-                settings, get_auth_file_path(), get_google_ads_client.cache_clear
-            ),
+            "authorization_url": authorization_url,
+            "auth_url": authorization_url,
             "next_tool": "auth_status",
             "expires_in_seconds": AUTH_TTL_SECONDS,
             "message": (
-                "Open the Google URL in a browser on this computer and sign in within 10 minutes. "
-                "The callback stores the refresh token automatically. Do not copy a code or URL. "
+                "Open or copy the Google sign-in link into the browser profile you want to use on this computer. "
+                "Choose the Google account with Ads access and approve within 10 minutes. "
+                "The MCP does not launch a browser. No callback URL or code needs to be pasted into chat. "
                 "After the browser confirms success, run auth_status, health_check, then list_accessible_customers."
             ),
         }

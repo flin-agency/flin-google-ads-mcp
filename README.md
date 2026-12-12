@@ -7,7 +7,7 @@ Read-only Google Ads reporting in Claude Desktop.
 1. [Download the Mac extension](https://github.com/flin-agency/flin-google-ads-mcp/releases/latest/download/flin-google-ads-mcp.mcpb). The same package also supports Intel Macs.
 2. In Claude Desktop, open **Settings → Extensions → Advanced settings → Install Extension…** and select the `.mcpb` file. Use a Claude version supporting the MCPB UV runtime.
 3. Enter the **OAuth Desktop app client ID and client secret** supplied by your administrator/password manager. Customer and manager IDs are optional. An existing refresh token belongs in its sensitive settings field, never in chat.
-4. Enable the extension. Without an existing token, ask Claude to run `get_auth_url`, open the Google link on this Mac and sign in. The callback saves the token automatically; no URL/code copying is needed.
+4. Enable the extension. Without an existing token, ask Claude to run `get_auth_url`, open (or copy) the Google link in the browser profile you want to use on this Mac, choose the authorised Google account and approve. The MCP does not open a browser; the local callback saves the token automatically.
 5. Run `connection_status` for a local setup check, then `connection_status(check_live=true)` to test Google Ads access. Run `list_accessible_customers`, select your account and ask for `get_campaigns` with that customer ID and `limit=5`.
 
 The **extension version** describes the installed starter/settings. `connection_status.server_version` is the **running server version**. The new starter updates to stable `>=0.1.13,<0.2` servers at the next restart; it excludes prereleases. Running sessions, settings and local tokens are preserved. Import the current package once to remove the old developer-token field and give older starters this boundary; future starter/UI changes can also require an import. Existing 0.1.12 starters still receive this server update; 0.1.10/0.1.11 starters do too, but have no upper version bound.
@@ -139,7 +139,7 @@ The MCP client config no longer needs `GOOGLE_ADS_REFRESH_TOKEN`.
 1. Configure `GOOGLE_ADS_CLIENT_ID` and `GOOGLE_ADS_CLIENT_SECRET`.
 2. Run `auth_status`.
 3. If it reports `missing_refresh_token`, run `get_auth_url`.
-4. Open the returned Google URL in a browser on the same computer and sign in within 10 minutes, keeping the MCP server running. The local callback captures the code and stores the refresh token automatically. Wait for the browser success message; no copying is required.
+4. Open the returned `authorization_url` (`auth_url` is still supported) yourself or paste it into the browser profile you want to use **on the same computer**. Google asks you to choose the account before approving access. Keep the MCP server running and finish within ten minutes. The browser confirms success; the local callback stores the refresh token without pasting any code or callback URL into chat.
 5. Run `connection_status`, then `connection_status(check_live=true)` and `list_accessible_customers` to verify live account access. Choose the customer account for your first report.
 
 The stored refresh token is written to `~/.config/flin-google-ads-mcp/auth.json` by default and is never returned by MCP tools. The Google client automatically renews access tokens using that refresh token. Stored credentials survive restarts; expired or revoked refresh tokens require another browser sign-in.

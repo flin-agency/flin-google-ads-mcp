@@ -34,7 +34,7 @@ def test_build_auth_url_uses_offline_google_ads_scope_without_secret() -> None:
     assert query["response_type"] == ["code"]
     assert query["scope"] == [AUTH_SCOPE]
     assert query["access_type"] == ["offline"]
-    assert query["prompt"] == ["consent"]
+    assert query["prompt"] == ["select_account consent"]
     assert "client-secret" not in auth_url
 
 

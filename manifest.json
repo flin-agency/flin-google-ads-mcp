@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "flin-google-ads-mcp",
   "display_name": "flin Google Ads",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "Read-only Google Ads reporting for Claude Desktop on macOS.",
   "long_description": "Read campaigns, ads, search terms, conversions and recent changes. Google Ads data is never modified. Authentication tools can store or delete a local refresh token. Requires your own OAuth credentials and Google Ads API access for their Google Cloud project; no developer token is needed. On every server start the UV runtime checks PyPI and installs the latest stable server in the supported >=0.1.13,<0.2 range using Python 3.12. Internet access is required; updates take effect on the next server start.",
   "author": {

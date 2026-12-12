@@ -47,7 +47,7 @@ For daily search-term attribution, call `get_search_terms` with `segment_by_date
 
 `missing_auth` / `missing_refresh_token`:
 - The refresh token is not in env and no local auth file exists yet.
-- Run `get_auth_url`, complete Google consent on the same computer, then run `auth_status` after the browser confirms success. No code or URL copying is needed.
+- Run `get_auth_url`, complete Google consent on the same computer, then run `auth_status` after the browser confirms success. Open or copy the sign-in link yourself and choose the correct Google account; do not paste the callback URL or code into chat.
 
 `USER_PERMISSION_DENIED`:
 - Check the `customer_id` and `login_customer_id` pairing.

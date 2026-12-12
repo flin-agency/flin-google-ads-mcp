@@ -90,7 +90,7 @@ def build_auth_url(settings: Settings, redirect_uri: str | None = None) -> str:
         "response_type": "code",
         "scope": AUTH_SCOPE,
         "access_type": "offline",
-        "prompt": "consent",
+        "prompt": "select_account consent",
         "state": state,
         "code_challenge": challenge,
         "code_challenge_method": "S256",

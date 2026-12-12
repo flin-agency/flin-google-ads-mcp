@@ -288,6 +288,12 @@ def test_manual_fallback_uses_dynamic_redirect_and_closes_listener(setup, monkey
 
 
 def test_server_tool_callback_clears_cached_clients(setup, monkeypatch):
+    import webbrowser
+
+    browser_open = Mock(side_effect=AssertionError("OAuth tool must not open a browser"))
+    monkeypatch.setattr(webbrowser, "open", browser_open)
+    monkeypatch.setattr(webbrowser, "open_new", browser_open)
+    monkeypatch.setattr(webbrowser, "open_new_tab", browser_open)
     clear = Mock()
     monkeypatch.setattr(server.get_google_ads_client, "cache_clear", clear)
     result = server.get_auth_url()
@@ -295,7 +301,12 @@ def test_server_tool_callback_clears_cached_clients(setup, monkeypatch):
     assert result["next_tool"] == "auth_status"
     assert result["expires_in_seconds"] == 600
     assert server.auth_status()["oauth_flow_status"] == "waiting_for_browser"
-    query = parse_qs(urlparse(result["auth_url"]).query)
+    assert result["authorization_url"] == result["auth_url"]
+    url = urlparse(result["auth_url"])
+    assert (url.scheme, url.hostname) == ("https", "accounts.google.com")
+    query = parse_qs(url.query)
+    assert query["prompt"] == ["select_account consent"]
+    browser_open.assert_not_called()
     token_endpoint(monkeypatch, query)
     assert callback(query)[0] == 200
     clear.assert_called_once()
